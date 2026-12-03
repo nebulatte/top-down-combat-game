@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://byg4as068vbck"]
+
+[ext_resource type="Script" uid="uid://dus8wf7dgu87" path="res://scripts/components/detection_range_component.gd" id="1_ypwfr"]
+
+[node name="DetectionRangeComponent" type="Area2D" unique_id=1577545664]
+script = ExtResource("1_ypwfr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
