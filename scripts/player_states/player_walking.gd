@@ -4,15 +4,15 @@ extends State
 
 func enter() -> void:
 	print("entered walk state")
-	character.sprite.play("walking")
+	entity.sprite.play("walking")
 
 func update(delta: float) -> void:
-	pass
+	entity.move()
 
 func physics_update(delta: float) -> void:
-	if character.wants_to_idle():
-		transitioned.emit(self, "playeridle")
+	if entity.wants_to_idle():
+		transitioned.emit(self, "PlayerIdle")
 		return
-	if character.wants_to_run():
-		transitioned.emit(self, "playerrunning")
+	if entity.wants_to_run():
+		transitioned.emit(self, "PlayerRunning")
 		return

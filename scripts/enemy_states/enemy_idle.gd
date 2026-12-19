@@ -13,19 +13,21 @@ func randomize_wander() -> void:
 	wander_time = randf_range(1, 3)
 
 func pause(delta: float) -> void:
-	character.velocity = Vector2(0, 0)
+	entity.velocity = Vector2(0, 0)
 	pause_time -= delta
 	if pause_time <= 0:
 		pause_time = MAX_PAUSE_TIME
 		return
 
 func enter() -> void:
-	print("enemy entered idle state")
-	character.sprite.play("idling")
+	#print("enemy entered idle state")
+	entity.sprite.play("idling")
+	entity.sprite.speed_scale = 1
 	randomize_wander()
 	player = get_tree().get_first_node_in_group("Player")
 
 func update(delta: float) -> void:
+	entity.move()
 	if wander_time > 0:
 		wander_time -= delta
 	else:
@@ -33,9 +35,9 @@ func update(delta: float) -> void:
 		randomize_wander()
 
 func physics_update(delta: float) -> void:
-	if character and pause_time > 0:
-		character.velocity = move_direction * character.SPEED
+	if entity and pause_time > 0:
+		entity.velocity = move_direction * entity.SPEED
 	
-	var direction = player.global_position - character.global_position
+	var direction = player.global_position - entity.global_position
 	if direction.length() < 80:
 		transitioned.emit(self, "enemychasing")

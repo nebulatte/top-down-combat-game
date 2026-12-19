@@ -3,7 +3,7 @@ extends Node
 
 signal transitioned(state: State, new_state_name: String)
 
-var character: CharacterBody2D
+var entity: Entity
 
 func enter() -> void:
 	pass # Replace with function body.

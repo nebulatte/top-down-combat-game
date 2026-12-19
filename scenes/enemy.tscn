@@ -50,13 +50,15 @@ height = 16.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1399730066]
 script = ExtResource("1_c4w8v")
+display_name = "Slime"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=446279358]
 script = ExtResource("2_nenq2")
 metadata/_custom_type_script = "uid://ckp30aqq3w6cx"
 
-[node name="AttackComponent" type="Node" parent="." unique_id=775286026]
+[node name="AttackComponent" type="Node" parent="." unique_id=775286026 node_paths=PackedStringArray("parent")]
 script = ExtResource("3_md484")
+parent = NodePath("..")
 metadata/_custom_type_script = "uid://0faqkycpjsiq"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=899172897]

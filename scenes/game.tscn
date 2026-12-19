@@ -20,21 +20,16 @@ tile_set = SubResource("TileSet_g4v7s")
 
 [node name="CharacterBody2D" parent="." unique_id=1118570180 instance=ExtResource("2_lbhrr")]
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1671885806]
-zoom = Vector2(4, 4)
-process_callback = 0
-position_smoothing_enabled = true
-
 [node name="Enemies" type="Node" parent="." unique_id=1358153888]
 
 [node name="Enemy" parent="Enemies" unique_id=1399730066 instance=ExtResource("3_iywne")]
-position = Vector2(-106, 49)
+position = Vector2(-31, 5)
 
 [node name="Enemy2" parent="Enemies" unique_id=1988046666 instance=ExtResource("3_iywne")]
-position = Vector2(135, -12)
+position = Vector2(5, -26)
 
 [node name="Enemy3" parent="Enemies" unique_id=2030010683 instance=ExtResource("3_iywne")]
-position = Vector2(121, 58)
+position = Vector2(32, 3)
 
 [node name="Enemy4" parent="Enemies" unique_id=442011388 instance=ExtResource("3_iywne")]
-position = Vector2(43, 113)
+position = Vector2(12, 28)

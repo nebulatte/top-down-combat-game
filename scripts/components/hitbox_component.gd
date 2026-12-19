@@ -1,5 +1,5 @@
 class_name HitboxComponent
-extends Node
+extends CollisionObject2D
 
 func _ready() -> void:
 	pass # Replace with function body.

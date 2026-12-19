@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://p4b4bd1mafbh"]
 
+[ext_resource type="Script" uid="uid://cmhvjcmy4kogh" path="res://scripts/components/hitbox_component.gd" id="1_0rji1"]
+
 [node name="HitboxComponent" type="CollisionShape2D" unique_id=1049130255]
+script = ExtResource("1_0rji1")

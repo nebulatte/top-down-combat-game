@@ -2,7 +2,7 @@ class_name StateMachine
 extends Node
 
 @export var initial_state: State
-@onready var character: CharacterBody2D = owner
+@onready var entity: Entity = owner
 
 var states: Dictionary = {}
 var current_state: State
@@ -11,7 +11,7 @@ func _ready() -> void:
 	for child in get_children():
 		if child is State:
 			states[child.name.to_lower()] = child
-			child.character = character
+			child.entity = entity
 			child.transitioned.connect(_on_state_transition)
 	
 func start() -> void:
@@ -25,7 +25,6 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if current_state:
-		character.move()
 		current_state.physics_update(delta)
 
 func _on_state_transition(state: State, new_state_name: String):
@@ -39,5 +38,7 @@ func transition_to(new_state_name: String):
 		print("No such state exists: " + new_state_name)
 		return
 	
+	print(current_state.name, " -> ", new_state.name)
+	current_state.exit()
 	current_state = new_state
 	current_state.enter()

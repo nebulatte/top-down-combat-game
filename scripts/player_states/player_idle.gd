@@ -2,18 +2,17 @@ class_name PlayerIdle
 extends State
 
 
-func Enter() -> void:
+func enter() -> void:
 	print("entered idle state")
-	character.sprite.play("idling")
+	entity.sprite.play("idling")
 
 func update(delta: float) -> void:
-	pass
+	entity.move()
 
 func physics_update(delta: float) -> void:
-	if character.wants_to_walk():
-		transitioned.emit(self, "playerwalking")
+	if entity.wants_to_walk():
+		transitioned.emit(self, "PlayerWalking")
 		return
-	
-	if character.wants_to_run():
-		transitioned.emit(self, "playerrunning")
+	if entity.wants_to_run():
+		transitioned.emit(self, "PlayerRunning")
 		return
