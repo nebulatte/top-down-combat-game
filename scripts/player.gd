@@ -3,15 +3,16 @@ extends Entity
 
 @onready var dash_cooldown: Timer = $DashCooldown
 
-const SPEED: int = 50
-const RUNNING_SPEED_MULTIPLIER: int = 2
 const DASH_VALUE: int = 300
 
 var can_dash: bool = true
 
 func _ready() -> void:
-	state_machine.start()
+	super._ready()
+	health_component.damaged.connect(_on_damaged)
+	health_component.died.connect(_on_death)
 	reach_component.enemy_found.connect(_on_enemy_found)
+	attack_component.dealt_damage.connect(_on_dealt_damage)
 
 func wants_to_idle() -> bool:
 	return not is_holding_directional_keys()
@@ -41,10 +42,10 @@ func move() -> void:
 func apply_movement() -> void:
 	sprite.speed_scale = 1
 	# get_vector already handles the diagonal speed-up
-	var vector: Vector2 = get_input_vector() * SPEED
+	var vector: Vector2 = get_input_vector() * speed
 	if wants_to_run():
 		sprite.speed_scale = 2
-		vector *= RUNNING_SPEED_MULTIPLIER
+		vector *= run_speed_multiplier
 	velocity = vector
 	if wants_to_dash() and can_dash:
 		dash(vector)
@@ -62,3 +63,15 @@ func _on_dash_cooldown_timeout() -> void:
 
 func _on_enemy_found() -> void:
 	state_machine.transition_to("PlayerAttacking")
+
+func _on_damaged(source: Node, amount: float):
+	print("%s received %.2f damage from %s." % [display_name, amount, source.display_name])
+	#state_machine.transition_to("PlayerHurt")
+
+func _on_death(source: Node):
+	print("%s was killed by %s." % [display_name, source.display_name])
+	queue_free()
+
+func _on_dealt_damage(damage_amount: float):
+	var heal_amount = damage_amount * 0.2
+	health_component.restore_health(heal_amount)

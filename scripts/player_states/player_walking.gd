@@ -7,9 +7,10 @@ func enter() -> void:
 	entity.sprite.play("walking")
 
 func update(delta: float) -> void:
-	entity.move()
+	pass
 
 func physics_update(delta: float) -> void:
+	entity.move()
 	if entity.wants_to_idle():
 		transitioned.emit(self, "PlayerIdle")
 		return

@@ -6,7 +6,18 @@
 [ext_resource type="Script" uid="uid://0faqkycpjsiq" path="res://scripts/components/attack_component.gd" id="3_md484"]
 [ext_resource type="Script" uid="uid://bxnvtx2w8yo8s" path="res://scripts/state_machine.gd" id="3_nenq2"]
 [ext_resource type="Script" uid="uid://255thcraj3td" path="res://scripts/enemy_states/enemy_idle.gd" id="4_c4w8v"]
+[ext_resource type="Script" uid="uid://dvx4ukcpwn5jv" path="res://scripts/components/reach_component.gd" id="4_md484"]
 [ext_resource type="Script" uid="uid://bisg1v5ohte66" path="res://scripts/enemy_states/enemy_chasing.gd" id="5_c4w8v"]
+[ext_resource type="Script" uid="uid://dus8wf7dgu87" path="res://scripts/components/detection_component.gd" id="5_ipns3"]
+[ext_resource type="Script" uid="uid://b45a51a7gjmjp" path="res://scripts/enemy_states/enemy_hurt.gd" id="10_8qclf"]
+[ext_resource type="Script" uid="uid://6aacmglxv7vd" path="res://scripts/enemy_states/enemy_attacking.gd" id="11_w8i8w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8qclf"]
+radius = 133.13527
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mo1ky"]
 atlas = ExtResource("2_xwavj")
@@ -26,6 +37,14 @@ region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gl6un"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8i8w")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mo1ky")
@@ -50,6 +69,7 @@ height = 16.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1399730066]
 script = ExtResource("1_c4w8v")
+faction = 1
 display_name = "Slime"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=446279358]
@@ -61,11 +81,38 @@ script = ExtResource("3_md484")
 parent = NodePath("..")
 metadata/_custom_type_script = "uid://0faqkycpjsiq"
 
+[node name="AttackCooldown" type="Timer" parent="AttackComponent" unique_id=709393001]
+wait_time = 0.5
+one_shot = true
+
+[node name="ReachComponent" type="Node" parent="." unique_id=1564349867 node_paths=PackedStringArray("parent", "detection_component")]
+script = ExtResource("4_md484")
+parent = NodePath("..")
+detection_component = NodePath("../DetectionComponent")
+metadata/_custom_type_script = "uid://dvx4ukcpwn5jv"
+
+[node name="DetectionComponent" type="Area2D" parent="." unique_id=496796132]
+script = ExtResource("5_ipns3")
+metadata/_custom_type_script = "uid://dus8wf7dgu87"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionComponent" unique_id=2040108949]
+shape = SubResource("CircleShape2D_8qclf")
+
+[node name="Label" type="Label" parent="." unique_id=249071624]
+z_index = 10
+offset_left = -50.0
+offset_top = -39.0
+offset_right = 49.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 10
+text = "hello"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=899172897]
 sprite_frames = SubResource("SpriteFrames_gl6un")
 animation = &"idling"
 autoplay = "idling"
-frame_progress = 0.80455494
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1603263334]
 visible = false
@@ -77,10 +124,24 @@ script = ExtResource("3_nenq2")
 initial_state = NodePath("EnemyIdle")
 metadata/_custom_type_script = "uid://bxnvtx2w8yo8s"
 
-[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1586385009]
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1586385009 node_paths=PackedStringArray("reach")]
 script = ExtResource("4_c4w8v")
+reach = NodePath("../../ReachComponent")
 metadata/_custom_type_script = "uid://255thcraj3td"
 
-[node name="EnemyChasing" type="Node" parent="StateMachine" unique_id=1572417376]
+[node name="EnemyChasing" type="Node" parent="StateMachine" unique_id=1572417376 node_paths=PackedStringArray("reach")]
 script = ExtResource("5_c4w8v")
+reach = NodePath("../../ReachComponent")
 metadata/_custom_type_script = "uid://bisg1v5ohte66"
+
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=1612820206]
+script = ExtResource("10_8qclf")
+metadata/_custom_type_script = "uid://b45a51a7gjmjp"
+
+[node name="EnemyAttacking" type="Node" parent="StateMachine" unique_id=1981973644 node_paths=PackedStringArray("enemy", "attack", "reach", "attack_cooldown")]
+script = ExtResource("11_w8i8w")
+enemy = NodePath("../..")
+attack = NodePath("../../AttackComponent")
+reach = NodePath("../../ReachComponent")
+attack_cooldown = NodePath("../../AttackComponent/AttackCooldown")
+metadata/_custom_type_script = "uid://6aacmglxv7vd"

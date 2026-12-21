@@ -3,13 +3,15 @@ extends Node
 
 signal dealt_damage(amount: float)
 
-@export var attack_power: float = 1000
+@export var attack_power: float = 100
 @export var parent: Entity
-@onready var reach_component: ReachComponent = $"../ReachComponent"
+@export var attack_range: float = 50.0
+@onready var cooldown: Timer = $AttackCooldown
+var _ready_to_attack: bool = true
 
 
 func _ready() -> void:
-	pass # Replace with function body.
+	cooldown.timeout.connect(_on_cooldown_timeout)
 
 func deal_damage(target: Entity, amount: float) -> void:
 	var health = target.get_node_or_null("HealthComponent")
@@ -17,4 +19,16 @@ func deal_damage(target: Entity, amount: float) -> void:
 		return
 	health.take_damage(parent, amount)
 	dealt_damage.emit(amount)
-	print("DEALT ", attack_power, " DAMAGE")
+
+func try_attack(target: Entity) -> bool:
+	if _ready_to_attack == false or target == null:
+		return false
+	if get_parent().global_position.distance_to(target.global_position) > attack_range:
+		return false
+	deal_damage(target, attack_power)
+	_ready_to_attack = false
+	cooldown.start()
+	return true
+
+func _on_cooldown_timeout():
+	_ready_to_attack = true

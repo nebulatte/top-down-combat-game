@@ -12,22 +12,21 @@ func _ready() -> void:
 
 func enter() -> void:
 	print("entered attack state")
-	print("in range: ", reach.entities_in_range)
 
 func update(delta: float) -> void:
-	entity.move()
 	if reach.entities_in_range.is_empty():
 		_on_no_reachable_enemy()
-	target = reach.pick_closest()
+		return
+	target = reach.pick_optimal()
 	if entity.wants_to_attack():
-		attack.deal_damage(target, attack.attack_power)
+		attack.try_attack(target)
 
 func physics_update(delta: float) -> void:
-	if not entity.wants_to_attack():
+	if !entity:
 		return
-	direction = entity.global_position - entity.global_position
-	if direction.length() > 25:
-		entity.velocity = direction.normalized() * entity.SPEED * entity.RUNNING_SPEED_MULTIPLIER
+	entity.move()
+	if is_instance_valid(target):
+		entity.follow_enemy(target)
 
 func exit() -> void:
 	pass

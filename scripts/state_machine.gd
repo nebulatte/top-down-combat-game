@@ -37,8 +37,7 @@ func transition_to(new_state_name: String):
 	if !new_state:
 		print("No such state exists: " + new_state_name)
 		return
-	
-	print(current_state.name, " -> ", new_state.name)
+	print(entity.name, ": ", current_state.name, " -> ", new_state.name)
 	current_state.exit()
 	current_state = new_state
 	current_state.enter()

@@ -1,23 +1,23 @@
 class_name EnemyChasing
 extends State
 
-var player: Player
+@export var reach: ReachComponent
 var direction: Vector2
 
 func enter() -> void:
 	#print("chasing the player")
 	entity.sprite.speed_scale = 2
-	player = get_tree().get_first_node_in_group("Player")
 
 func update(delta: float) -> void:
-	entity.move()
+	pass
 
 func physics_update(delta: float) -> void:
-	direction = player.global_position - entity.global_position
-	if direction.length() > 25:
-		entity.velocity = direction.normalized() * entity.SPEED * entity.RUNNING_SPEED_MULTIPLIER
-	else:
+	entity.move()
+	var player = reach.get_faction(Entity.Faction.PLAYER).get(0)
+	if !player:
 		entity.velocity = Vector2()
-	
-	if direction.length() > 100:
-		transitioned.emit(self, "enemyidle")
+		transitioned.emit(self, "EnemyIdle")
+		return
+	entity.follow_enemy(player)
+	if entity.global_position.distance_to(player.global_position) <= entity.attack_component.attack_range:
+		transitioned.emit(self, "EnemyAttacking")
